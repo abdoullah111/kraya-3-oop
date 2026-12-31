@@ -1,0 +1,324 @@
+:root {
+    --background: #f0f5ff;
+    --white: #ffffff;
+    --text: #172554;
+    --muted: #475569;
+    --blue: #2563eb;
+    --blue-dark: #1d4ed8;
+    --blue-light: #eaf2ff;
+    --border: #d5e2f6;
+    --shadow: 0 12px 32px rgb(30 64 175 / 8%);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: linear-gradient(160deg, #e5efff, var(--background) 380px);
+    color: var(--text);
+    font: 16px/1.5 Arial, sans-serif;
+}
+
+/* Navigation */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    max-width: 1360px;
+    margin: 16px auto 0;
+    width: calc(100% - 24px);
+    padding: 14px 22px;
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.logo {
+    display: inline-block;
+    margin: 0;
+    padding: 6px 13px;
+    border-radius: 14px;
+    background: var(--blue-light);
+    color: var(--blue-dark);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-decoration: none;
+}
+
+.navigations {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.navigations a {
+    padding: 7px 12px;
+    border-radius: 999px;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.navigations a:hover {
+    background: var(--blue-light);
+    color: var(--blue-dark);
+}
+
+.navigations a.active {
+    background: var(--blue);
+    color: var(--white);
+    font-weight: 700;
+}
+
+/* Liste et recherche */
+
+main {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 28px clamp(12px, 3vw, 32px);
+}
+
+h1 {
+    margin: 0 0 18px;
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.2;
+}
+
+.actions-clients,
+.actions-clients form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.actions-clients {
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.actions-clients form {
+    max-width: 100%;
+}
+
+.actions-clients label,
+.ajout-client label {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.actions-clients input,
+.ajout-client input,
+.ajout-client textarea {
+    min-width: 0;
+    padding: 10px 13px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #f8fbff;
+    color: var(--text);
+    font: inherit;
+}
+
+.actions-clients input {
+    width: 220px;
+    max-width: 100%;
+    border-radius: 999px;
+}
+
+.actions-clients button,
+.btn-ajouter,
+.ajout-client button {
+    display: inline-block;
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    color: var(--white);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.actions-clients button:hover,
+.btn-ajouter:hover,
+.ajout-client button:hover {
+    background: #1e40af;
+}
+
+/* Tableau */
+.clients-table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    overflow-x: auto;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+.clients-table {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-collapse: collapse;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    font-size: 14px;
+}
+
+.clients-table thead,
+.clients-table tbody {
+    width: 100%;
+}
+
+.clients-table th,
+.clients-table td {
+    padding: 12px clamp(10px, 1.2vw, 16px);
+    border-bottom: 1px solid #e9eff8;
+    text-align: left;
+}
+
+.clients-table th {
+    background: var(--blue-light);
+    color: #1e3a8a;
+    white-space: nowrap;
+}
+
+.clients-table tbody tr:nth-child(even) {
+    background: #f8fbff;
+}
+
+.clients-table tbody tr:hover {
+    background: #edf4ff;
+}
+
+.clients-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.clients-table .actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.clients-table .mod,
+.clients-table .sup {
+    padding: 5px 11px;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.clients-table .mod {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.clients-table .mod:hover {
+    background: #bfdbfe;
+}
+
+.clients-table .sup {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.clients-table .sup:hover {
+    background: #fecaca;
+}
+
+/* Formulaires Ajouter et Modifier */
+
+.ajout-client {
+    width: calc(100% - 24px);
+    max-width: 720px;
+    margin: 28px auto;
+    padding: clamp(16px, 4vw, 30px);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.ajout-client h1 {
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--blue-light);
+}
+
+.ajout-client form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.ajout-client form > div {
+    flex: 1 1 250px;
+    min-width: 0;
+}
+
+.ajout-client form > div:last-of-type {
+    flex-basis: 100%;
+}
+
+.ajout-client label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.ajout-client input,
+.ajout-client textarea {
+    display: block;
+    width: 100%;
+}
+
+.ajout-client textarea {
+    resize: vertical;
+}
+
+.ajout-client .anuller {
+    display: inline-block;
+    padding: 9px 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--blue-light);
+    color: var(--blue-dark);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.ajout-client .anuller:hover {
+    background: #dbeafe;
+}
+
+.ajout-client .errors,
+.ajout-client .erreurs {
+    margin: 0 0 16px;
+    padding: 12px 16px 12px 32px;
+    border: 1px solid #fecaca;
+    border-radius: 14px;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.ajout-client li + li {
+    margin-top: 5px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
